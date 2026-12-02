@@ -1,7 +1,9 @@
 # 3D Modelling for City Digital Twins – Student Submission
 
 **Student name:** Jessica Middleton
+
 **Student number:** 3664643
+
 **Area of interest / case study:** _short title_
 
 ## How to use this repository
