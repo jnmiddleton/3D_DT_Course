@@ -2,7 +2,8 @@
 
 ### LIST OF EXERCISES
 
-**Student name:** _your name_
+**Student name:** Jessica Middleton
+
 **Date:** _submission date_
 
 The exercises count for 5% of the final grade (results 2% + reflection 3%). Completing the other track as well gives a bonus of +2%.
@@ -26,7 +27,7 @@ The exercises count for 5% of the final grade (results 2% + reflection 3%). Comp
 
 ## Track A – no programming
 
-### Exercise A1: _name of the exercise_
+### Exercise A1: Visualizing Existing Data
 
 **Result**
 
@@ -43,7 +44,7 @@ _Optional: link to an output file or online result._
 - **How useful is it for your own digital twin? Will you use it in your final?**
   _Your answer here._
 
-### Exercise A2: _name of the exercise_
+### Exercise A2: QGIS to Blender
 
 **Result**
 
@@ -60,7 +61,7 @@ _Optional: link to an output file or online result._
 - **How useful is it for your own digital twin? Will you use it in your final?**
   _Your answer here._
 
-### Exercise A3: _name of the exercise_
+### Exercise A3: 3D Building in Blender
 
 **Result**
 
@@ -77,7 +78,7 @@ _Optional: link to an output file or online result._
 - **How useful is it for your own digital twin? Will you use it in your final?**
   _Your answer here._
 
-### Exercise A4: _name of the exercise_
+### Exercise A4: OSM to 3D Model
 
 **Result**
 
@@ -94,7 +95,7 @@ _Optional: link to an output file or online result._
 - **How useful is it for your own digital twin? Will you use it in your final?**
   _Your answer here._
 
-### Exercise A5: _name of the exercise_
+### Exercise A5: TwinMotion
 
 **Result**
 
