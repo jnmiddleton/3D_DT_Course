@@ -38,11 +38,13 @@ _Optional: link to an output file or online result._
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+I built a simple 3D base model of the University of Twente campus from two open Dutch datasets. For the terrain, I downloaded the AHN3 Digital Surface Model (GeoTIFF, 0.5 m, map sheet 34FN2) from the AHN data room and edited it in TerreSculptor. I imported the GeoTIFF, set the XZ and Y spacing to match the real dimensions, inverted the heights (TerreSculptor reads AHN's black and white the wrong way round), cropped the tile to the campus, scaled the height, resampled it, and exported it as a 16-bit grayscale PNG heightmap. For the buildings, I downloaded two 3DBAG tiles as OBJ at LoD2.2 and combined them in Blender. I joined the tiles, moved the model from Dutch RD New coordinates to the origin, reset the rotation so north points north, separated the buildings by loose parts and exported the result as one OBJ.
+
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+My first struggle came before the exercise itself, meaning that I ran out of storage on my computer haha. The AHN tile and the 3DBAG LoD2.2 models are large, and the software needs space too, so I had to free up space and reconfigure my setup before I could start. This took time, but it means my computer is now ready for the heavier data and software later in the course. Within the exercise, my main difficulty was the interfaces, especially controlling the camera in Blender. Orbiting, panning and framing the model so that it was clearly visible for a screenshot took some trial and error. I solved this by using View -> Frame Selected and the navigation gizmo, and by adjusting the view until the whole campus was in frame. Overall, for this introductory exercise, I found both TerreSculptor and Blender fairly intuitive, and the tutorial steps were clear enough to follow without major problems. Finally, when attempting to upload my screenshot of this final .obj file, I timed it perfectly when there was a GitHub database issue that made it impossible to commit the screenshot png at that specific time. Frustrating, but overall an easy fix to simply upload it at a later date. Fortunately, I was able to commit this message despite the outage :)
+  
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+Yes, partly. AHN and 3DBAG are open, free and cover the whole Netherlands, so they are a realistic data base for my area of interest. Having each building as a separate object means I can later link attributes or sensor data to individual buildings. However, for my final I want to keep the real-world coordinates, so I will probably use the 3DBAG data in a georeferenced format (CityJSON or 3D Tiles) rather than recentring it in Blender. The AHN heightmap is useful as a terrain base if I visualise in a game engine such as Unreal or Twinmotion.
 
 ### Exercise A2: QGIS to Blender
 
