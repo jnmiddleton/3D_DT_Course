@@ -57,11 +57,13 @@ _Optional: link to an output file or online result._
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+I designed a new building plot on the University of Twente campus in QGIS and brought it into Blender. In QGIS, I set up a project in RD New (EPSG:28992) with the Bessel 1841 ellipsoid and added OpenStreetMap as a background map. I then drew a new polygon on the empty grass plot north of the Horst complex. I used a negative buffer to create an inner courtyard of water, used the Difference tool to cut it out of the building footprint, and drew an extra polygon to connect the courtyard to the existing water south of the parking area. I exported the building and water layers as shapefiles. In Blender, I installed the BlenderGIS add-on, imported both shapefiles, merged the water vertices so the two water bodies became one shape, and removed the inner faces of the building so that only the outer ring stayed filled. I then used Knife Project to show where the water passes under the building, and added an OpenStreetMap image underneath as a reference.
+
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+The QGIS part went smoothly, but Blender was a lot harder this time. Unlike in Exercise A1, where I only used a few basic tools, this exercise required much more of the software. Installing the BlenderGIS add-on crashed Blender several times. Restarting my laptop fixed it, and after that the add-on worked. I also struggled to find my way around the software in general. The edit modes, the many keyboard shortcuts, and tools like Knife Project are not very intuitive when you are new to them, and steps such as selecting the right object in the right order took several tries. Compared with software like SketchUp, Blender felt noticeably less stable and less user-friendly. I am not sure yet whether this is because of my inexperience or the software version I am using, combined with a third-party add-on. I am hopeful that after completing Exercise A3, Blender will seem significantly less buggy, simply because I'll have an increased understanding of its functionality and utility options.
+
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+The QGIS part is very useful, and I always have fun when using the application. Creating, editing and exporting georeferenced features in the correct national coordinate system is something I will need for any digital twin, for example to draw a planned intervention or an area of interest. The Blender part is less likely to be part of my final. This exercise showed me that modelling by hand in Blender takes a lot of time to learn. For my final, I will probably use tools that keep the data georeferenced, such as QGIS together with SketchUp or another more familiar modelling tool, and use Blender only if these pathways fail me.
 
 ### Exercise A3: 3D Building in Blender
 
