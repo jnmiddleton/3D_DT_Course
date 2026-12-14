@@ -69,10 +69,10 @@ The QGIS part is very useful, and I always have fun when using the application. 
 
 **Result**
 
-![Exercise A3 result – front](figures/track-a/a3_front.png)
-![Exercise A3 result – back](figures/track-a/a3_back.png)
+![Exercise A3 result – front](figures/track-a/ex3_front.png)
+![Exercise A3 result – back](figures/track-a/ex3_backside.png)
 
-Output file: 
+Output file: [A3_building.fbx](figures/track-a/A3_building.fbx)
 
 **Reflection**
 
