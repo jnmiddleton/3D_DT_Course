@@ -33,7 +33,7 @@ The exercises count for 5% of the final grade (results 2% + reflection 3%). Comp
 
 ![Exercise A1 result](figures/track-a/a1_result.png)
 
-_Optional: link to an output file or online result._
+Output file: [A1.fbx](figures/track-a/A1.fbx)
 
 **Reflection**
 
@@ -69,8 +69,8 @@ The QGIS part is very useful, and I always have fun when using the application. 
 
 **Result**
 
-![Exercise A3 result – front](figures/track-a/ex3_front.png)
-![Exercise A3 result – back](figures/track-a/ex3_backside.png)
+![Exercise A3 result – front](figures/track-a/A3_front.png)
+![Exercise A3 result – back](figures/track-a/A3_backside.png)
 
 Output file: [A3_building.fbx](figures/track-a/A3_building.fbx)
 
