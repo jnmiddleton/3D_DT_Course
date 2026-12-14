@@ -52,7 +52,7 @@ Yes, partly. AHN and 3DBAG are open, free and cover the whole Netherlands, so th
 
 ![Exercise A2 result](figures/track-a/a2_result.png)
 
-_Optional: link to an output file or online result._
+I built upon this file for Exercise 3, and forgot to attach the original prior to beginning the exercise. I apologize for being unable to show my final output file for this section.
 
 **Reflection**
 
@@ -69,18 +69,18 @@ The QGIS part is very useful, and I always have fun when using the application. 
 
 **Result**
 
-![Exercise A3 result](figures/track-a/a3_result.png)
+![Exercise A3 result – front](figures/track-a/a3_front.png)
+![Exercise A3 result – back](figures/track-a/a3_back.png)
 
-_Optional: link to an output file or online result._
+Output file: 
 
 **Reflection**
 
-- **What did you do?**
-  _Your answer here._
-- **What did you struggle with, and how did you solve it?**
-  _Your answer here._
-- **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+* **What did you do?** I started from the 2D building footprint I made in the QGIS to Blender exercise and turned it into a 3D building. I extruded the footprint up in 4 m steps (one per floor), made some parts higher than others, and opened the inner courtyard. Then I cut the walls into a grid, gave each grid cell a frame material, inset the cells individually to make windows with a glass material, and pushed the glass back a little to give the facade depth. I left narrow concrete strips at the corners, added a green roof, a door and a small entrance canopy, checked that all faces point outward, ran Smart UV Project, merged doubled vertices and exported the building as FBX (X forward, Z up).
+
+* **What did you struggle with, and how did you solve it?** The windows were the hardest part. Because I built the building in two extrusions (ground floor first, then the upper floors), each wall consisted of two faces on top of each other. When I subdivided the walls, the cuts only went through the upper part, so the ground floor stayed one big face with dozens of loose vertices and no lines, which made the view look broken. Some roof faces were also pointing downward, and the mesh had doubled vertices. I used an AI assistant (Claude) to find the cause: it inspected my .blend file and explained that the ground floor faces were n-gons. It then fixed the geometry and finished the windows with a script, using the same steps as the tutorial (subdivide, inset with "Individual", recessed glass, normals check, merge by distance, UV unwrap). I checked the result in Blender. The lesson for me is to dissolve the edge between stacked faces (or extrude all floors from one face) before subdividing, and to merge doubles often.
+
+* **How useful is it for your own digital twin? Will you use it in your final?** Partly. My twin is about heat stress in Enschede city center and uses LoD2.2 buildings from 3DBAG, so I will not model full facades with windows. This level of detail answers no question for my users and would slow down the web viewer. But I will use Blender in my final to make simple 3D trees and shade sails as glTF models for my greening scenarios, and to render before/after images for the presentation. This exercise taught me the basics I need for that: clean geometry, materials, face orientation and exporting. Earlier exercises expressed a bit of discontent with Blender as a software - I've come to warm up to it and am excited to learn more.
 
 ### Exercise A4: OSM to 3D Model
 
