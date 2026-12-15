@@ -86,18 +86,19 @@ Output file: [A3_building.fbx](figures/track-a/A3_building.fbx)
 
 **Result**
 
-![Exercise A4 result](figures/track-a/a4_result.png)
+![Buffered road network in QGIS](figures/track-a/a4_qgis_map.png)
+![3D road network in Blender, with my A3 building](figures/track-a/a4_result.png)
 
-_Optional: link to an output file or online result._
+Output file: [road_network.fbx](figures/track-a/a4.fbx)
 
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+I set up a QGIS project in RD New (Bessel 1841 ellipsoid), drew a boundary polygon around the University of Twente campus and downloaded OpenStreetMap data inside it with the QuickOSM plugin. From the land-use layer I selected parking and bicycle parking with an expression and saved them as a separate layer. I then downloaded the roads (key "highway"), clipped them to my boundary and gave each road type its own width with a buffer with flat end caps: about 9 m for the primary road (Hengelosestraat), 5–6.5 m for local and tertiary roads, 3–3.5 m for service roads and cycleways and 2 m for footpaths. This gave ten layers plus parking, saved as shapefiles in RD New. In Blender I imported the layers, extruded them 0.3 m to give the network thickness, ran Smart UV Project, recalculated the normals and exported everything as FBX (X forward, Z up). I used the same map origin as my building from exercise A3, so both models line up.
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+Getting the right road data took several tries. QuickOSM returns more than one line layer, and I accidentally kept the route relations (hiking, bus and train routes) instead of the actual roads, so the attributes I needed (highway, maxspeed) were missing. When I downloaded the roads again, my shapefile exports came out empty, and the OSM data has more than 255 fields, which a shapefile cannot store. The export failed and also lost the highway field. Eventually, I took a break and came back to the project, and realized my error. This assignment wasn't particularly difficult, I just learned that I need to be a bit more patient so that I properly read instructions. 
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+Yes, partly. My twin is about heat stress in Enschede city center, and streets are one of its two key objects. I measure heat per street segment and shade on sidewalks. The workflow of downloading OSM data, filtering it with expressions, clipping and buffering in RD New is exactly what I need, although for the final I will mainly use the official BGT road and sidewalk polygons from PDOK, which already have real widths. 
 
 ### Exercise A5: TwinMotion
 
