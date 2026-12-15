@@ -125,11 +125,11 @@ _Optional: link to an output file or online result._
 
 **Result**
 
-![`B1_villa.pdf`](figures/track-b/B1_villa.pdf)
+![B1_villa.pdf](figures/track-b/B1_villa.pdf)
 
-![`B1_villa.skp`](figures/track-b/B1_villa.fxb)
-![`B1_villa.kmz`](figures/track-b/B1_villa.kmz)
-![`B1_build_villa.rb`](figures/track-b/B1_build_villa.rb)
+FXB File: ![B1_villa.fxb](figures/track-b/B1_villa.fxb)
+KMZ File: ![B1_villa.kmz](figures/track-b/B1_villa.kmz)
+Ruby Script: ![B1_build_villa.rb](figures/track-b/B1_build_villa.rb)
 
 
 
