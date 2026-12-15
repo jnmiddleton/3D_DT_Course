@@ -125,18 +125,28 @@ _Optional: link to an output file or online result._
 
 **Result**
 
-![Exercise B1 result](figures/track-b/b1_result.png)
+![`B1_villa.pdf`](figures/track-b/B1_villa.pdf)
 
-_Optional: link to your code, an output file or an online result._
+![`B1_villa.skp`](figures/track-b/B1_villa.fxb)
+![`B1_villa.kmz`](figures/track-b/B1_villa.kmz)
+![`B1_build_villa.rb`](figures/track-b/B1_build_villa.rb)
+
+
 
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+I turned two 2D Dutch floor plans, the *Souterrain* (half-sunk basement) and the *Hoofdverdieping* (main floor), into a 3D model of a villa in SketchUp. The plans had no scale bar and no heights, so my first step was to load the two provided images into SketchUp and measure side lengths in order to gain measurable data. I traced the thick wall lines, found the outer walls in pixel coordinates, and worked out the scale from the room areas on the plans. This gave a building of 19.7 × 16.4 m, at about 24 pixels per meter (googled conversion factor). The curved bays (a full oval on the main floor and a half-round bay in the souterrain) were fitted with an ellipse and drawn as short straight segments.
+
+However, I stuggled with the monotony of hand grawing everything. I enjoy code and have introductory exposure to Ruby. After accidentally discovering the possibility to use Ruby scripts within SketchUp, I binged some tutorials. I wrote a Ruby script that runs in SketchUp's Ruby Console. Each element is a 2D outline plus a bottom and top height. The script draws the outline as a face and uses Push/Pull to raise it, which is the same logic as the manual tools but exact and repeatable. Each floor sits in its own group and tag, so the souterrain and the main floor stay separate 3D volumes. This is the core idea of a 3D cadastre: on a 2D parcel map both floors fall on the same land, but in 3D each one can be shown, hidden, or registered as its own space. The script also creates four scenes (two plans, an elevation and a 3D view), saves the model, and builds an A3 LayOut sheet that it exports to PDF. Finally, I placed the model with Add Location and exported it as KMZ to view it in Google Earth.
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+I don't have architecture training, so reading the floor plans and turning them into a 3D building (via Ruby) took a good part of the semester, which I worked on in tandem with the A-track exercises. Because of this tandem work style, I'm a bit delayed in uploading the official reflection. I started by modeling in the SketchUp interface by hand, but drawing every wall, opening, and floor one line and one Push/Pull at a time was slow and repetitive, and though I was hoping having 3D ArcGIS Pro experience would transfer, I ended up running into many geometry issues. To get past this, I switched to scripting the model in Ruby. I had only an introduction to Ruby in my undergrad several years ago, so I had to relearn the basics (arrays, loops, and methods) and learn SketchUp's Ruby API, such as how faces, groups, and tags work and why lengths need .m to be read as meters. It took substantial time, but once the logic worked, every element followed the same pattern, and fixing a value meant changing one number instead of redrawing. This was so exciting to work on!
+
+The plans also had no scale bar and no heights. I worked out the scale from the room areas and checked it by measuring a room with the Tape Measure and comparing it to the area on the plan. For the heights, I used typical values for a Dutch souterrain villa (souterrain floor at −1.20 m, main floor at +1.70 m, eaves at +5.20 m - found by Google searching) and marked them as assumptions in both the code and the sheet. The traced curved walls came out broken, so I fitted an ellipse to them and redrew each one as short segments. When I first ran the script, the Ruby Console gave a LoadError, because Ruby reads the backslashes in a Windows path as special characters; writing the path with forward slashes fixed it. Finally, I ran into the issue that LayOut can only place views from a saved .skp file, so the script saves the model before it builds the sheet. Drawings to scale also need parallel projection, which I set in each plan and elevation scene.
+
+Though I ran into many issues while scripting, it has made the process of Exercise B2 exponentially faster as my mind is already tuned into code logic. While this code and received errors were debugged with assistance from Claude, my code is original code that I developed throughout the semester. 
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+My final twin is about heat stress in Enschede city center. It will work at street and building level with PostGIS, QGIS, and CesiumJS rather than with detailed building interiors, so I won't use SketchUp itself in the final. However, this exercise will aid this upcoming project in several ways. For example, keeping data separate per volume or floor fits how I want to link older residents to the buildings they live in on hot streets. Building geometry with a script instead of by hand makes the model reproducible and easy to update when the data changes. And being clear about assumed values, like the heights here, matters just as much when my twin estimates things such as shade or green-roof potential. This exercise reaffirmed my love for coding, and I plan to code wherever possible for my final project. 
 
 ### Exercise B2: Sensor data integration
 
