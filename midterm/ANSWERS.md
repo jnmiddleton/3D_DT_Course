@@ -219,7 +219,7 @@ Streets stay 2D and are colored by heat class. Trees and shade sails are simple,
 | Week | Dates | Work | Output |
 | --- | --- | --- | --- |
 | 1 | 10–21 Dec | Fix the study-area boundary; write download scripts; set up PostGIS; check all layers in QGIS; write the data README | All data in PostGIS |
-| 2 | 22 Dec–4 Jan (half time, holidays) | Split streets into segments; heat per street (I1); older residents on hot streets (I2); distance to a cool place (I3) | First indicator tables |
+| 2 | 22 Dec–4 Jan | Split streets into segments; heat per street (I1); older residents on hot streets (I2); distance to a cool place (I3) | First indicator tables |
 | 3 | 5–11 Jan | Shade for today's situation with `r.sunmask` (I4); export results to GeoPackage; set up pygeoapi locally, then deploy it on Render | Working OGC API online |
 | 4 | 12–18 Jan | Build the CesiumJS viewer on GitHub Pages (3D buildings, colored streets, side panel); scheduled KNMI workflow in GitHub Actions (I5) | Clickable prototype online |
 | 5 | 19–22 Jan | Two greening plans with Blender trees; add trees to the height model; recalculate I2 and I4; demo video and slides | Presentation (22 Jan) |
