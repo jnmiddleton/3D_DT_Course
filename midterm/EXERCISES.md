@@ -157,15 +157,15 @@ My final twin is about heat stress in Enschede city center. It will work at stre
 
 **Result**
 
-![Exercise B2 result](figures/track-b/b2_result.png)
-
-_Optional: link to your code, an output file or an online result._
+https://github.com/user-attachments/assets/9d3fec80-df29-4fb0-af0f-5399ade50d0e
 
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+I connected a pre-trained machine learning model to an interactive user interface in Unreal Engine 5.9. The model is a random forest that predicts land surface temperature (LST) from nine variables. First, I installed the Python modules the model needs (numpy, scikit-learn, and joblib) into Unreal's own Python 3.13 and enabled the Python Editor Script Plugin. I then built an Editor Utility Widget called Temperature with four text boxes for land use, patch density (PD), NDVI, and population, plus two buttons. The *Import Model* button runs a Python command that loads the model, and the *New Temperature* button builds a Python statement from the user's inputs with an Append node. It sends that statement to the model and prints the predicted temperature on screen. A separate Actor blueprint (Temperature-Widget) creates the widget at the start of Play, adds it to the viewport, and turns on the mouse cursor and click events so the user can interact with it. For example, land use 1, PD 0.3, NDVI 0.88, and population 57 gave a predicted temperature of about 20.3 °C, while lowering NDVI to 0.22 (with population 55) raised it to about 21.5 °C, so less vegetation led to a warmer prediction, as expected.
+
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+The handout was written for Unreal Engine 4, so many menus, node names, and widget names did not match UE 5.9, and I spent much of my time finding their new equivalents. Installing the Python modules failed at first because misunderstood my installation pathway. I learned that it must follow the full path to Unreal's own `python.exe`, which in my version sits in an extra `3.13` folder. The handout's test line `import scikit-learn` also gave a SyntaxError, because the module has to be imported as `sklearn`. In the interface, I accidentally created my input fields as Text Blocks - not the requested Text BOX - which only display text and have no *On Text Changed* event, so I replaced them with editable text boxes. The hardest problem was the model itself. It had been saved with scikit-learn 1.2.1, which cannot be installed on Unreal's Python 3.13, while newer versions could not read its decision trees. Downgrading to scikit-learn 1.5.2 got further, but the trees were still missing a field (`missing_go_to_left`) that newer versions expect. I solved this with a one-time conversion python script that rebuilds each tree in the new format and saves a fixed copy of the model, which then loaded and predicted correctly. I was able to downgrade scikit-learn independently, as I have prior experience with the package. However, I needed assistance from Claude in order to debugg and situate the final conversion script.
+
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+This exercise is directly relevant, because my final twin is about heat stress in Enschede city center, and this model predicts surface temperature from NDVI, land use, and population. The idea of putting a trained model behind a simple interface, so a user can change vegetation or land use and immediately see the effect on temperature, is exactly the kind of scenario question my municipality users want to answer (for example, "how much cooler would this street be with more green?"). I will not use Unreal Engine itself in my final, since my pipeline is built on PostGIS, pygeoapi, and CesiumJS and is meant to run in a web browser. However, I plan to reuse the approach that a Python model that takes user inputs and returns a prediction, served from my backend and shown in the Cesium interface. This exercise also taught me to record which library versions a model was trained with, since a version mismatch was the biggest obstacle here and would break a real digital twin in the same way. The code debugging skills will be immense assets for this project.
