@@ -4,7 +4,7 @@
 
 **Student number:** 3664643
 
-**Area of interest / case study:** _short title_
+**Area of interest / case study:** Heat stress in Enschede's city center
 
 ## How to use this repository
 
