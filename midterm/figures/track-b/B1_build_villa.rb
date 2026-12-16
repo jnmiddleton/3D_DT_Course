@@ -1,21 +1,15 @@
-# =============================================================================
 #  Exercise B1 - 3D cadastre: villa with souterrain (basement) and main floor
-#  Course: 3D Digital Twins (ITC, University of Twente)   Author: Jessica Middleton
-#  Tool:   SketchUp (Ruby API) - the model is built natively inside SketchUp
-# =============================================================================
-#
-#  HOW TO RUN
-#    Extensions > Developer > Ruby Console, then type (use forward slashes):
-#      load "C:/Users/jesmi/OneDrive/Desktop/3D-Dig-Twins/Exercises_Midterm/06_/B1_build_villa.rb"
-#    The script then (1) builds the model, (2) adds 4 scenes, (3) saves
-#    B1_villa.skp, and (4) creates the LayOut sheet B1_villa.layout and
-#    exports B1_villa.pdf - all in the same folder as this .rb file.
-#    Run it in a NEW, empty model (running it twice makes two villas).
-#    Needs SketchUp Pro / trial on desktop (the LayOut API is not in the web version).
-#
+
+#  Author: Jessica Middleton
+
+
+
+
+
+
 #  MY APPROACH
 #    1. Source data: the two Dutch floor plans (Hoofdverdieping = main floor,
-#       Souterrain = basement), as scanned images.
+#       Souterrain = half basement), as scanned images.
 #
 #    2. Where the coordinates in DATA come from:
 #       a) Walls are the thick black lines on the plans. I kept only the dark
@@ -64,35 +58,40 @@
 #       be shown, hidden or registered as its own 3D space - something a 2D
 #       parcel map cannot show. The tags are also used for the plan views in
 #       LayOut (hide the other floors in each viewport).
-# =============================================================================
 
-# --- Setup -------------------------------------------------------------------
+
+
+
+# Setup 
 model = Sketchup.active_model
-model.start_operation('B1 villa', true)   # start one undo step for everything
+model.start_operation('B1 villa', true) # start one undo step for everything
 ents = model.active_entities
 
 # Set the model to meters (decimal, 3 decimals), so Entity Info, the Tape
 # Measure and dimensions all show meters - matching the values in this script.
 units = model.options['UnitsOptions']
-units['LengthFormat'] = 0        # 0 = decimal
-units['LengthUnit']   = 4        # 4 = meters
-units['LengthPrecision'] = 3     # 0.001 m
+units['LengthFormat'] = 0 # 0 = decimal
+units['LengthUnit']   = 4 # 4 = meters
+units['LengthPrecision'] = 3 # 0.001 m
 
-# Materials (RGB colours) so the floors, roof, glass and doors are easy to tell apart.
+# Materials (RGB colors) so the floors, roof, glass and doors are easy to tell apart.
 COLORS = {'Brick'=>[128,62,41],'Concrete'=>[180,180,175],'Roof tiles'=>[56,56,64],'Glass'=>[60,90,120],'Door'=>[77,46,26]}
 mats = {}
 COLORS.each { |n,c| m = model.materials[n] || model.materials.add(n); m.color = Sketchup::Color.new(*c); mats[n] = m }
-mats['Glass'].alpha = 0.5                 # semi-transparent glass
+mats['Glass'].alpha = 0.5 # semi-transparent glass
 
 # All numbers in this script are meters. The SketchUp Ruby API always stores
 # lengths internally in inches, whatever the display unit, so .m tells SketchUp
 # "this number is in meters" (e.g. 1.7.m = 1.70 m).
 pt = lambda { |x,y,z| Geom::Point3d.new(x.m, y.m, z.m) }
 
-groups = {}   # one parent group per tag (Souterrain, Main floor, Roof, Windows and doors)
-failed = 0    # counts any footprint SketchUp could not turn into a face
+groups = {} # one parent group per tag (Souterrain, Main floor, Roof, Windows and doors)
+failed = 0 # counts any footprint SketchUp could not turn into a face
 
-# --- Building elements -------------------------------------------------------
+
+
+
+# Building elements 
 # Each row:  [ name, tag, footprints, z0 (bottom, m), z1 (top, m), material ]
 # footprints = list of [outer_outline, [holes]] ; every outline is a list of [x, y] in meters.
 # Holes are used where a wall outline encloses rooms (the exterior wall ring).
@@ -155,7 +154,10 @@ DATA = [
   ['Souterrain door', 'Windows and doors', [[[[0.2,9.7],[0.2,10.7],[-0.02,10.7],[-0.02,9.7]],[]]], -1.2, 0.9000000000000001, 'Door'],
 ]
 
-# --- Build: footprint -> face -> Push/Pull -----------------------------------
+
+
+
+# Build: footprint -> face -> Push/Pull
 DATA.each do |name, tag, polys, z0, z1, matname|
   # Put every element in its floor's tag, inside one parent group per tag.
   layer = model.layers[tag] || model.layers.add(tag)
@@ -181,7 +183,10 @@ DATA.each do |name, tag, polys, z0, z1, matname|
   end
 end
 
-# --- Hipped roof ---------------------------------------------------------------
+
+
+
+# Hipped roof 
 # A hipped roof cannot be made by a vertical Push/Pull, so I draw its four sloped
 # faces directly: two trapezoids (south and north) and two triangles (east and west).
 # Eaves overhang 0.4 m at +5.20 m; the ridge runs east-west at about +11.2 m.
@@ -190,31 +195,32 @@ rg = (groups['Roof'] ||= ents.add_group).entities.add_group
 rg.name = 'Hipped roof'; rg.layer = roof_layer; rg.material = mats['Roof tiles']
 [[[-0.4,-0.4,5.2],[20.1,-0.4,5.2],[11.5,8.2,11.222],[8.2,8.2,11.222]],[[20.1,-0.4,5.2],[20.1,16.8,5.2],[11.5,8.2,11.222]],[[20.1,16.8,5.2],[-0.4,16.8,5.2],[8.2,8.2,11.222],[11.5,8.2,11.222]],[[-0.4,16.8,5.2],[-0.4,-0.4,5.2],[8.2,8.2,11.222]]].each { |face| rg.entities.add_face(face.map { |x,y,z| pt.call(x,y,z) }) }
 
-# --- Close the undo step for the model ---------------------------------------
+# Close the undo step for the model 
 model.commit_operation
 puts "B1 villa built (#{failed} pieces skipped)."
 
-# =============================================================================
+
+
+
 #  PART 2 - SCENES (one scene = one view on the LayOut sheet)
-# =============================================================================
 # A scene remembers the camera AND which tags are hidden. For each view I set
 # the tags, set the camera, then save it as a scene.
 # Parallel projection (perspective = false) is needed for drawings to scale.
 def add_scene(model, name, eye, target, up, perspective, hidden_tags)
   old = model.pages[name]
-  model.pages.erase(old) if old                       # replace if it already exists
+  model.pages.erase(old) if old  # replace if it already exists
   model.layers.each { |tag| tag.visible = !hidden_tags.include?(tag.name) }
   cam = Sketchup::Camera.new(eye, target, up, perspective)
   model.active_view.camera = cam
   model.active_view.zoom_extents
   page = model.pages.add(name)
-  page.use_hidden_layers = true                       # store the hidden tags
+  page.use_hidden_layers = true  # store the hidden tags
   page.use_camera = true
   page
 end
 
-centre = pt.call(9.85, 7.0, 0)                        # middle of the villa (with the bay)
-up_y   = Geom::Vector3d.new(0, 1, 0)                  # north at the top of the plans
+centre = pt.call(9.85, 7.0, 0) # middle of the villa (with the bay)
+up_y   = Geom::Vector3d.new(0, 1, 0) # north at the top of the plans
 up_z   = Geom::Vector3d.new(0, 0, 1)
 
 # Scene 1 - souterrain plan: look straight down, hide everything above it.
@@ -228,29 +234,31 @@ add_scene(model, 'South elevation', pt.call(9.85, -60, 4), pt.call(9.85, 0, 4), 
 # Scene 4 - 3D view from the south-east, with perspective.
 add_scene(model, '3D view', pt.call(42, -32, 26), pt.call(9.85, 8.2, 3), up_z, true, [])
 
-model.layers.each { |tag| tag.visible = true }        # show everything again
+model.layers.each { |tag| tag.visible = true } # show everything again
 model.pages.selected_page = model.pages['3D view']
 
-# =============================================================================
+
+
+
+
 #  PART 3 - SAVE THE SKETCHUP MODEL
-# =============================================================================
-# LayOut links to a saved .skp file, so the model is saved first,
-# next to this script.
+# LayOut links to a saved .skp file, so the model is saved first, next to this script.
 folder   = File.dirname(__FILE__)
 skp_path = File.join(folder, 'B1_villa.skp')
 model.save(skp_path)
 puts "Saved #{skp_path}"
 
-# =============================================================================
+
+
+
+
 #  PART 4 - LAYOUT SHEET (A3 landscape) + PDF
-# =============================================================================
-# The LayOut Ruby API measures the paper in INCHES, with (0, 0) at the
-# top-left corner of the page and y going DOWN.
-MM = 1 / 25.4                                         # 1 mm in inches
+# The LayOut Ruby API measures the paper in INCHES, with (0, 0) at the top-left corner of the page and y going DOWN.
+MM = 1 / 25.4 # 1 mm in inches
 
 begin
   doc = Layout::Document.new
-  doc.page_info.width  = 420 * MM                     # A3 landscape
+  doc.page_info.width  = 420 * MM # A3 landscape
   doc.page_info.height = 297 * MM
   page  = doc.pages[0]
   layer = doc.layers[0]
@@ -260,8 +268,8 @@ begin
   def add_view(doc, layer, page, skp_path, scene, x, y, w, h, scale)
     vp = Layout::SketchUpModel.new(skp_path, Geom::Bounds2d.new(x * MM, y * MM, w * MM, h * MM))
     vp.current_scene = scene
-    vp.render_mode = Layout::SketchUpModel::HYBRID_RENDER   # sharp lines + colours
-    if scale                                                 # drawings to scale
+    vp.render_mode = Layout::SketchUpModel::HYBRID_RENDER  # sharp lines + colors
+    if scale # drawings to scale
       vp.preserve_scale_on_resize = true
       vp.scale = scale
     end
@@ -318,8 +326,7 @@ begin
   puts "Saved #{layout_path}"
   puts "Exported #{pdf_path}"
 rescue => e
-  # If the LayOut part fails, the model and scenes are still saved -
-  # then use File > Send to LayOut and place the 4 scenes by hand.
+  # If the LayOut part fails, the model and scenes are still saved, then use File > Send to LayOut and place the 4 scenes by hand.
   puts "LayOut step failed: #{e.message}"
 end
 
