@@ -4,4 +4,5 @@ Put your scripts and notebooks here. Describe each main file, the order to run t
 
 | File | What it does |
 | --- | --- |
-| _filename_ | _Your answer here._ |
+| `requirements.txt` | Python packages |
+| `config.py` | All settings and assumptions |
