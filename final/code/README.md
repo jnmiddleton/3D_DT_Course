@@ -6,3 +6,4 @@ Put your scripts and notebooks here. Describe each main file, the order to run t
 | --- | --- |
 | `requirements.txt` | Python packages |
 | `config.py` | All settings and assumptions |
+| `01_download.py` | Downloads open data to `data/raw/` |
