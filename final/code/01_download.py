@@ -29,7 +29,7 @@ def ogc_items(base, collection, bbox, bbox_crs=None):
         for f in page["features"]:
             p = f["properties"]
             p["feature_id"] = str(f["id"])
-            if p.get("pand.href"): # link from a home to its building
+            if p.get("pand.href"):   # link from a home to its building
                 p["pand_id"] = p.pop("pand.href")[0].split("/")[-1]
             features.append(f)
         # the "next" link already contains all parameters
@@ -56,15 +56,22 @@ def ahn(coverage, bbox, tile=500):
                 "width": tile * 2, "height": tile * 2})
             if not r.headers.get("content-type", "").startswith("image/tiff"):
                 raise SystemExit(f"AHN did not return a TIFF: {r.text[:300]}")
-            files.append(MemoryFile(r.content)) # keep a reference to the data
+            files.append(MemoryFile(r.content))   # keep a reference to the data
             parts.append(files[-1].open())
-    data, transform = merge(parts)
+    # the gap value of AHN confuses merge (all cells become 0), so set our own
+    data, transform = merge(parts, nodata=-9999)
+    known = data[(data > -100) & (data < 1000)]
+    if known.size == 0 or known.max() == known.min():
+        raise SystemExit(f"{coverage} is empty: do not continue")
     profile = parts[0].profile | {
         "driver": "GTiff", "height": data.shape[1], "width": data.shape[2],
-        "transform": transform, "crs": "EPSG:28992", "compress": "deflate"}
+        "transform": transform, "crs": "EPSG:28992", "compress": "deflate",
+        "nodata": -9999}
     with rasterio.open(RAW / f"{coverage}.tif", "w", **profile) as dst:
         dst.write(data)
-    print(f"{coverage}: {data.shape[2]} x {data.shape[1]} cells")
+    print(f"{coverage}: {data.shape[2]} x {data.shape[1]} cells, "
+          f"{known.min():.1f} to {known.max():.1f} m, "
+          f"{100 - 100 * known.size / data.size:.0f}% gaps")
 
 
 if __name__ == "__main__":
@@ -85,7 +92,7 @@ if __name__ == "__main__":
         save(gdf[gdf.eind_registratie.isna()], name)
 
     roads, page = [], None
-    while page is None or len(page) == 1000: # the WFS returns 1000 per page
+    while page is None or len(page) == 1000:   # the WFS returns 1000 per page
         r = requests.get(NWB, timeout=60, params={
             "service": "WFS", "version": "2.0.0", "request": "GetFeature",
             "typeNames": "nationaal-wegenbestand-wegen:wegvakken",
