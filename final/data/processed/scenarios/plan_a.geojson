@@ -1,0 +1,27 @@
+{
+"type": "FeatureCollection",
+"name": "plan_a",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.896413040813747, 52.218160660246348 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.896786235451359, 52.218160382965564 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.896947917214484, 52.218180788217836 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.897109599123574, 52.218201193248071 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.897271281178629, 52.218221598056232 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.8973977617418, 52.21828290434533 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.898103005415945, 52.217932290590142 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.897552434387384, 52.218312387634853 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.898164722590884, 52.218025887143042 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.897700249812018, 52.21835544225231 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.898226440026886, 52.218119483661113 ] } },
+{ "type": "Feature", "properties": { "street": "Korte Haaksbergerstraat", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.892279090154236, 52.21947641997874 ] } },
+{ "type": "Feature", "properties": { "street": "Korte Haaksbergerstraat", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.892065264076238, 52.219645445788807 ] } },
+{ "type": "Feature", "properties": { "street": "Korte Haaksbergerstraat", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.89225271601673, 52.21956215343053 ] } },
+{ "type": "Feature", "properties": { "street": "Korte Haaksbergerstraat", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.892382711967794, 52.219511055501812 ] } },
+{ "type": "Feature", "properties": { "street": "Stationsplein", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.891108917279499, 52.222313934131101 ] } },
+{ "type": "Feature", "properties": { "street": "Stationsplein", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.891089399316513, 52.222386096145677 ] } },
+{ "type": "Feature", "properties": { "street": "Stationsplein", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.890880824708786, 52.220977452943508 ] } },
+{ "type": "Feature", "properties": { "street": "Stationsplein", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.890839210094287, 52.221045401803394 ] } },
+{ "type": "Feature", "properties": { "street": "Wenninkgaarde", "height": 8.0, "crown_radius": 3.0 }, "geometry": { "type": "Point", "coordinates": [ 6.896796814261336, 52.222573937532268 ] } }
+]
+}
