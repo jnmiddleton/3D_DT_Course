@@ -9,7 +9,7 @@ from rasterio.warp import Resampling, reproject
 from scipy.ndimage import distance_transform_edt
 from shapely.geometry import shape
 from sqlalchemy import create_engine
-from config import (CANOPY_MIN, DB_URL, MIN_COOL_AREA, PET_HOT, PET_SHADE_DROP,
+from config import (CANOPY_MIN, DB_URL, MIN_COOL_AREA, PET_COOL, PET_SHADE_DROP,
                     PROCESSED, RAW, SCENARIO_NAMES, SCENARIOS, SUN_TIME)
 
 engine = create_engine(DB_URL)
@@ -149,7 +149,7 @@ for name in SCENARIO_NAMES:
         segment_rows.append((name, a.segment_id,
                              "pet" if a.kind == "street" else "shade_pct", value))
 
-    is_cool = (pet_s < PET_HOT) & public & ~is_building
+    is_cool = (pet_s < PET_COOL) & public & ~is_building
     for g, _ in shapes(is_cool.astype("uint8"), mask=is_cool, transform=transform):
         g = shape(g)
         if g.area >= MIN_COOL_AREA:
