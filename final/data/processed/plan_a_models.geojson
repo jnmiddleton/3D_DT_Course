@@ -1,0 +1,27 @@
+{
+"type": "FeatureCollection",
+"name": "plan_a_models",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.896413044034465, 52.218160664243761 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.896786238672445, 52.21816038696295 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.896947920435731, 52.21818079221525 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.897109602344981, 52.218201197245492 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.897271284400193, 52.218221602053653 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.897397764963491, 52.2182829083428 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.898103008638328, 52.217932294587357 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.897552437609229, 52.218312391632288 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.89816472581333, 52.218025891140307 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.897700253034012, 52.218355446249795 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.898226443249394, 52.218119487658406 ] } },
+{ "type": "Feature", "properties": { "street": "Korte Haaksbergerstraat", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.892279093370887, 52.21947642397717 ] } },
+{ "type": "Feature", "properties": { "street": "Korte Haaksbergerstraat", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.892065267292685, 52.219645449787343 ] } },
+{ "type": "Feature", "properties": { "street": "Korte Haaksbergerstraat", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.892252719233359, 52.219562157429003 ] } },
+{ "type": "Feature", "properties": { "street": "Korte Haaksbergerstraat", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.89238271518455, 52.219511059500249 ] } },
+{ "type": "Feature", "properties": { "street": "Stationsplein", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.891108920495036, 52.222313938131286 ] } },
+{ "type": "Feature", "properties": { "street": "Stationsplein", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.891089402532031, 52.222386100145911 ] } },
+{ "type": "Feature", "properties": { "street": "Stationsplein", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.890880827924078, 52.220977456942869 ] } },
+{ "type": "Feature", "properties": { "street": "Stationsplein", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.89083921330954, 52.221045405802812 ] } },
+{ "type": "Feature", "properties": { "street": "Wenninkgaarde", "height": 8.0, "crown_radius": 3.0, "area_m2": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 6.896796817482497, 52.222573941532346 ] } }
+]
+}

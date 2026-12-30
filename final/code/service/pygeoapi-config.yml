@@ -1,0 +1,77 @@
+server:
+  bind:
+    host: 0.0.0.0
+    port: 5000
+  url: ${PYGEOAPI_URL}
+  mimetype: application/json; charset=UTF-8
+  encoding: utf-8
+  languages: [en-US]
+  cors: true
+  pretty_print: false
+  limits:
+    default_items: 100
+    max_items: 5000
+    on_exceed: throttle
+  map:
+    url: https://tile.openstreetmap.org/{z}/{x}/{y}.png
+    attribution: '&copy; OpenStreetMap contributors'
+
+logging:
+  level: ERROR
+
+metadata:
+  identification:
+    title: ShadeTwin Enschede - heat exposure and greening scenarios
+    description: Heat, shade and exposure of residents aged 65+ per street and building
+    keywords: [heat stress, digital twin, Enschede]
+    keywords_type: theme
+    terms_of_service: https://creativecommons.org/licenses/by/4.0/
+    url: https://github.com/jnmiddleton/3D_DT_Course
+  license:
+    name: CC-BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+  provider:
+    name: Jessica Middleton
+    url: https://github.com/jnmiddleton
+  contact:
+    name: Jessica Middleton
+
+resources:
+  street_segments: &collection
+    type: collection
+    title: Street segments
+    description: PET, sidewalk shade and nearby residents aged 65+ per street segment
+    keywords: [streets, PET, shade]
+    links: []
+    extents: &extents
+      spatial:
+        bbox: [6.87, 52.20, 6.92, 52.24]
+        crs: http://www.opengis.net/def/crs/OGC/1.3/CRS84
+    providers:
+      - type: feature
+        name: SQLiteGPKG
+        data: ${RESULTS_GPKG}
+        id_field: segment_id
+        table: street_segments
+  buildings:
+    <<: *collection
+    title: Buildings
+    description: Homes, estimated residents aged 65+, distance to a cool place, flat roof area
+    keywords: [buildings, exposure, green roofs]
+    providers:
+      - type: feature
+        name: SQLiteGPKG
+        data: ${RESULTS_GPKG}
+        id_field: building_id
+        table: buildings
+  cool_places:
+    <<: *collection
+    title: Cool places
+    description: Public places of at least 200 m2 with PET below 38 degrees Celsius
+    keywords: [cool places, parks]
+    providers:
+      - type: feature
+        name: SQLiteGPKG
+        data: ${RESULTS_GPKG}
+        id_field: id
+        table: cool_places

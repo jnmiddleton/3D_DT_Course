@@ -1,0 +1,90 @@
+{
+  "kpi": {
+    "plan_a": {
+      "i1_hot_street_pct": 54.8,
+      "i2_residents_65_hot": 347.0,
+      "i3_homes_far_pct": 0.0,
+      "i3_median_dist_m": 81.0,
+      "i4_sidewalk_shade_pct": 41.5,
+      "i6_flat_roof_m2": 159653.0
+    },
+    "plan_b": {
+      "i1_hot_street_pct": 55.2,
+      "i2_residents_65_hot": 347.0,
+      "i3_homes_far_pct": 0.0,
+      "i3_median_dist_m": 81.0,
+      "i4_sidewalk_shade_pct": 41.0,
+      "i6_flat_roof_m2": 159653.0
+    },
+    "today": {
+      "i1_hot_street_pct": 55.6,
+      "i2_residents_65_hot": 347.0,
+      "i3_homes_far_pct": 0.0,
+      "i3_median_dist_m": 81.0,
+      "i4_sidewalk_shade_pct": 40.4,
+      "i6_flat_roof_m2": 160088.0
+    }
+  },
+  "top_streets": [
+    {
+      "street": "Wenninkgaarde",
+      "buildings": 11,
+      "residents_65": 81.9,
+      "max_pet": 47.3
+    },
+    {
+      "street": "Beltstraat",
+      "buildings": 8,
+      "residents_65": 44.8,
+      "max_pet": 50.9
+    },
+    {
+      "street": "H.J. van Heekplein",
+      "buildings": 23,
+      "residents_65": 42.2,
+      "max_pet": 50.9
+    },
+    {
+      "street": "Parallelweg",
+      "buildings": 7,
+      "residents_65": 37.2,
+      "max_pet": 48.3
+    },
+    {
+      "street": "Van Lochemstraat",
+      "buildings": 30,
+      "residents_65": 36.1,
+      "max_pet": 49.1
+    },
+    {
+      "street": "Oldenzaalsestraat",
+      "buildings": 25,
+      "residents_65": 30.3,
+      "max_pet": 50.9
+    },
+    {
+      "street": "Nijverheidstraat",
+      "buildings": 12,
+      "residents_65": 28.9,
+      "max_pet": 51.0
+    },
+    {
+      "street": "Korte Haaksbergerstraat",
+      "buildings": 4,
+      "residents_65": 28.7,
+      "max_pet": 49.4
+    },
+    {
+      "street": "Mooienhof",
+      "buildings": 4,
+      "residents_65": 28.5,
+      "max_pet": 50.3
+    },
+    {
+      "street": "Noorderhagen",
+      "buildings": 22,
+      "residents_65": 28.0,
+      "max_pet": 46.9
+    }
+  ]
+}

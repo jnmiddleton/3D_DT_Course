@@ -1,0 +1,17 @@
+{
+"type": "FeatureCollection",
+"name": "plan_b_models",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 4.0, "area_m2": 36.0 }, "geometry": { "type": "Point", "coordinates": [ 6.896910742295055, 52.217947548788615 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 4.0, "area_m2": 36.0 }, "geometry": { "type": "Point", "coordinates": [ 6.896769172895467, 52.218088691693062 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 4.0, "area_m2": 36.0 }, "geometry": { "type": "Point", "coordinates": [ 6.897115548850309, 52.217944929291292 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 4.0, "area_m2": 36.0 }, "geometry": { "type": "Point", "coordinates": [ 6.896973370862884, 52.218068101852957 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 4.0, "area_m2": 36.0 }, "geometry": { "type": "Point", "coordinates": [ 6.897320355377852, 52.217942309438726 ] } },
+{ "type": "Feature", "properties": { "street": "H.J. van Heekplein", "height": 4.0, "area_m2": 36.0 }, "geometry": { "type": "Point", "coordinates": [ 6.897178177967587, 52.218065482244853 ] } },
+{ "type": "Feature", "properties": { "street": "Korte Haaksbergerstraat", "height": 4.0, "area_m2": 36.0 }, "geometry": { "type": "Point", "coordinates": [ 6.892301796957544, 52.219498607457282 ] } },
+{ "type": "Feature", "properties": { "street": "Korte Haaksbergerstraat", "height": 4.0, "area_m2": 36.0 }, "geometry": { "type": "Point", "coordinates": [ 6.89208004874265, 52.219649755943784 ] } },
+{ "type": "Feature", "properties": { "street": "Korte Haaksbergerstraat", "height": 4.0, "area_m2": 36.0 }, "geometry": { "type": "Point", "coordinates": [ 6.892756305238557, 52.220171494644909 ] } },
+{ "type": "Feature", "properties": { "street": "Stationsplein", "height": 4.0, "area_m2": 36.0 }, "geometry": { "type": "Point", "coordinates": [ 6.891096414320539, 52.222377021650814 ] } }
+]
+}
